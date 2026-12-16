@@ -1,0 +1,74 @@
+parameter,value,meaning,kind
+delta,0.1,block interval (s),design
+B,50,block capacity (tx/block),design
+K,1000,mempool capacity (tx),design
+V,4,validators per ward,design
+link_med_ms,4.0,median one-way LAN delay (ms),assumed
+link_sigma,0.5,log-normal shape of link delay,assumed
+p_viewchange,0.002,per-block probability of a slow/faulty proposer,assumed
+t_viewchange_s,0.5,view-change timeout (s),assumed
+c_ver_ms,0.02,CPU per tx signature check (ms),hardware model
+c_sc_ms,1.0,CPU per tx business logic (ms),assumed
+c_logic_ms,0.03,CPU per arriving tx in HSPC logic layer (ms),assumed
+c_msg_ms,0.05,CPU per consensus message (ms),assumed
+alpha_sort_ns,50.0,sort cost constant (ns),hardware model
+ceff_nF,2.0,gateway effective capacitance (nF),hardware model
+vdd,1.0,gateway supply voltage (V),hardware model
+freq_GHz,1.5,gateway clock (GHz),hardware model
+dev_ceff_nF,0.5,IoT device effective capacitance (nF),hardware model
+dev_vdd,3.3,IoT device supply (V),hardware model
+dev_freq_MHz,48.0,IoT device clock (MHz),hardware model
+dev_t_tx_ms,2.0,active time per transmission (ms),hardware model
+T_sim,70.0,simulated duration (s),design
+warmup,10.0,warm-up excluded (s),design
+grace,5.0,end-of-run grace excluded (s),design
+t_attack_on,10.0,attack start (s),design
+D_honest,48,honest devices per ward,assumed
+class_frac,"(0.15, 0.35, 0.5)",ICU / clinical / ambient device shares,assumed
+tier_probs,"((0.3, 0.4, 0.3), (0.0, 0.5, 0.5), (0.0, 0.0, 1.0))","P(Gold,Silver,Bronze | class)",assumed
+rho_h,0.6,honest offered load / capacity,assumed (swept)
+kappa,6.0,attacker rate multiple,assumed (swept)
+surge_devices,130,extra devices in emergency surge,assumed
+surge_t0,25.0,surge start (s),design
+surge_t1,45.0,surge end (s),design
+fault_q,0.03,per-device per-epoch fault probability,assumed
+fault_babble_p,0.03,share of faults that babble,assumed
+p_detect,0.9,content-verification detection probability,assumed (swept)
+tau,1.0,trust epoch (s),design
+budget_mult,3.0,rate budget multiple of nominal,design (swept)
+gold_quota,6,Gold tx per device per epoch,design (swept)
+alpha,0.05,trust decay constant,design (swept)
+beta,0.02,trust recovery per clean epoch,design (swept)
+thr_honest,0.8,trust threshold for Gold entitlement,design
+thr_iso,0.3,isolation threshold,design
+T_prob,0.5,trust on (re)admission,design
+quarantine_s,30.0,quarantine duration (s),design (swept)
+sybil_delay_s,5.0,Sybil re-registration delay (s),assumed
+bpc_P,"(100.0, 10.0, 1.0)",base priority Gold/Silver/Bronze,design
+bpc_C,"(0.0, 50.0, 10.0)",aging headroom per tier,design
+bpc_lambda,4.0,aging rate (1/s),design (swept)
+reserve,5,Bronze slots reserved per block,design (swept)
+bronze_buf,250,Bronze queue cap K_b,design
+v1_w1,0.9,original BPC weight w1,original manuscript
+v1_w2,0.1,original BPC weight w2,original manuscript
+v1_lambda,0.005,original BPC aging constant,original manuscript
+wfq_w,"(0.5, 0.3, 0.2)",WFQ weights,baseline
+fee_bid,"(100.0, 10.0, 1.0)",honest bid per tier Gold/Silver/Bronze (fee units; mirrors the tiers = most favourable schedule for fee ordering),assumed
+fee_noise,0.3,log-normal sigma of an individual honest bid,assumed
+fee_atk_mult,2.0,attacker bid as a multiple of the honest Gold bid,assumed (swept)
+fee_atk_afford,1.0,attacker budget: share of its own tx paid at the high bid (1 = unlimited),assumed (swept)
+bf_init,0.5,EIP-1559 initial base fee,baseline
+bf_min,0.5,EIP-1559 base-fee floor,baseline
+bf_target,0.5,EIP-1559 target block fullness (Ethereum: 0.5),baseline (swept)
+bf_step,0.125,EIP-1559 maximum relative base-fee change per block (Ethereum: 1/8),baseline
+sla,"(0.25, 1.0, 5.0)",Gold/Silver/Bronze finality budget (s),assumed (swept for Gold)
+R,10.0,attacker reward per accepted tx,assumed
+P,50.0,penalty per detected violation,assumed
+Ce,0.5,utility cost per mJ,assumed
+c_id,30.0,cost of a new identity,assumed
+C = B/Δ,500 tx/s,block capacity,derived
+P_dyn = C_eff·V²·f,3.00 W,gateway dynamic power,derived
+E_tx,0.523 mJ,device energy per transmission,derived
+λ_dev,6.25 tx/s,nominal per-device rate,derived
+p*,0.162,deterrence threshold,derived
+isolation count,24.08,violations needed to isolate,derived

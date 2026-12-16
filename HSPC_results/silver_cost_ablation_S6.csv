@@ -1,0 +1,6 @@
+protocol,silver_delivery,silver_delivery_in_surge,bronze_delivery,honest_devices_quarantined,paired_silver_HSPC_minus_protocol
+SPQ,0.9960 ± 0.0016,0.9949,0.4043 ± 0.0014,0.000,-0.0426 (CI -0.0440 to -0.0411; Holm p = 4.7e-17)
+HSPC-noReserve,0.9810 ± 0.0007,0.9758,0.4134 ± 0.0019,0.000,-0.0245 (CI -0.0273 to -0.0230; Holm p = 4.7e-17)
+HSPC-noAging,0.9545 ± 0.0023,0.9422,0.4186 ± 0.0010,0.000,-0.0012 (CI -0.0014 to -0.0010; Holm p = 1.0e-16)
+HSPC-noTrust,0.9533 ± 0.0023,0.9406,0.4193 ± 0.0010,0.000,+0.0000 (CI +0.0000 to +0.0000; Holm p = 1.8e-04)
+HSPC,0.9534 ± 0.0023,0.9407,0.4193 ± 0.0010,0.000,—
