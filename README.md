@@ -3,9 +3,8 @@
 Simulation code, raw results and figures for the paper
 
 > **HSPC: A Hierarchical Semantic-Priority and Trust-Aware Admission and Ordering Layer for Blockchain-Based Healthcare IoT**
-> [Author name(s)], [Journal name], [year]
 
-Repository: GitHub (link)  ·  Paper: (link)
+
 
 HSPC is a logic layer placed **in front of an unchanged BFT ordering service**. It (i) admits transactions under per-device rate budgets, (ii) assigns each a semantic tier (Gold, Silver, Bronze) from the device's registered class and the message type, (iii) orders them with a priority score (BPC-v2) that reserves a share of every block for the oldest Bronze transactions, and (iv) adapts device trust with a three-state Markov chain. It does not select validators and it does not change the consensus protocol.
 
@@ -74,7 +73,7 @@ To rebuild the notebook (executing every cell and embedding the outputs) from th
 * All randomness is seeded from one master seed (20260101). Each (scenario, replication) pair draws its traffic from its own generator, so protocols are compared on exactly the same inputs (common random numbers).
 * The full run was repeated from scratch in a fresh kernel (about 700 s on 2 CPU cores). Every results table was identical to the first run (maximum absolute numeric difference 0; text identical).
 * The notebook asserts ten validation tests (V1 to V10), among them the exact M/M/c/K blocking probability, the mean time to finality against the analytic value, the epoch of first isolation, the delay bound of the reserved Bronze share and determinism under the seed. If a test fails, the run stops.
-* The reported run used Python 3.13, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1 and matplotlib 3.11.2. **The notebook has not yet been tested on Google Colab itself**; if a Colab runtime behaves differently, please open an issue.
+
 
 ## What the study does and does not show
 
@@ -86,7 +85,7 @@ The notebook ends with a claims ledger (`HSPC_results/claims_ledger.csv`, Table 
 * Costs: Bronze p99 latency is 13% higher at normal load; Silver delivery in a surge falls from 99.6% (strict priority) to 95.3%; honest devices that fail are quarantined (Gold delivery 97.4% under transient faults; the variant HSPC-safe avoids most of this).
 * Limits: one ward and one consensus group; assumed finality budgets and attacker parameters; simplified fee-market baselines; the leader is assumed to apply the ordering policy; no prototype on a real BFT engine. The full list of 14 limitations is in Section 7.2 of the paper.
 
-## Citation
+
 
 ```
 [Author name(s)]. HSPC: A Hierarchical Semantic-Priority and Trust-Aware Admission and Ordering Layer
