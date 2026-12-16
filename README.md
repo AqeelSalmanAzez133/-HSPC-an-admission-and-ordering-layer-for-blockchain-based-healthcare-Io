@@ -8,7 +8,7 @@ Simulation code, raw results and figures for the paper
 
 HSPC is a logic layer placed **in front of an unchanged BFT ordering service**. It (i) admits transactions under per-device rate budgets, (ii) assigns each a semantic tier (Gold, Silver, Bronze) from the device's registered class and the message type, (iii) orders them with a priority score (BPC-v2) that reserves a share of every block for the oldest Bronze transactions, and (iv) adapts device trust with a three-state Markov chain. It does not select validators and it does not change the consensus protocol.
 
-**The evidence in this repository is simulation-only.** There is no hardware testbed, no recorded hospital traffic and no patient data. All numbers are outputs of a discrete-event model of one hospital ward under the assumptions in `HSPC_results/TableS1_parameters.csv` (73 parameters and derived quantities).
+**The evidence in this repository is simulation.**  All numbers are outputs of a discrete-event model of one hospital ward under the assumptions in `HSPC_results/TableS1_parameters.csv` (73 parameters and derived quantities).
 
 ## What is here
 
