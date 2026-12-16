@@ -87,10 +87,7 @@ The notebook ends with a claims ledger (`HSPC_results/claims_ledger.csv`, Table 
 
 
 
-```
-[Author name(s)]. HSPC: A Hierarchical Semantic-Priority and Trust-Aware Admission and Ordering Layer
-for Blockchain-Based Healthcare IoT. [Journal name], [year]. Code: GitHub (link)
-```
+
 
 ## License
 
