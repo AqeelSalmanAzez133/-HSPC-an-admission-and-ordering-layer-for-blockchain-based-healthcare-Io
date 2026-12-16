@@ -94,4 +94,4 @@ for Blockchain-Based Healthcare IoT. [Journal name], [year]. Code: GitHub (link)
 
 ## License
 
-MIT (see `LICENSE`). Replace the copyright holder before publishing.
+MIT. 
